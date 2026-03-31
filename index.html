@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Video Player</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0f0f0f; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 900px; margin: auto; }
+        .input-group { margin-bottom: 20px; }
+        input { padding: 12px; width: 60%; border-radius: 20px; border: 1px solid #333; background: #121212; color: white; }
+        button { padding: 12px 24px; cursor: pointer; background: #cc0000; color: white; border: none; border-radius: 20px; font-weight: bold; margin-left: 10px; }
+        button:hover { background: #ff0000; }
+        #player-container { margin-top: 20px; position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: #000; }
+        #player-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Video Bypass Player</h1>
+        <div class="input-group">
+            <input type="text" id="videoId" placeholder="Paste Video ID (e.g., dQw4w9WgXcQ)">
+            <button onclick="loadVideo()">Play Video</button>
+        </div>
+        <div id="player-container">
+            <iframe id="videoFrame" src="" allowfullscreen></iframe>
+        </div>
+    </div>
+    <script>
+        function loadVideo() {
+            var id = document.getElementById('videoId').value.trim();
+            if(id) {
+                // youtube-nocookie.com is an official alternative domain that often stays unblocked
+                document.getElementById('videoFrame').src = 'https://www.youtube-nocookie.com/embed/' + id;
+            } else {
+                alert("Please enter a valid YouTube Video ID.");
+            }
+        }
+    </script>
+</body>
+</html>
